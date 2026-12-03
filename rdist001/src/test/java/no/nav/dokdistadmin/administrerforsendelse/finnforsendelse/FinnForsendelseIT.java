@@ -30,13 +30,6 @@ public class FinnForsendelseIT extends AbstractITest {
 	@Autowired
 	private TestDatabaseCleanup testDatabaseCleanup;
 
-	@BeforeAll
-	static void setupAll() {
-		if (MDC.get(USER_ID) == null) {
-			MDC.put(USER_ID, "ForsendelseITest");
-		}
-	}
-
 	@BeforeEach
 	void setup() {
 		testDatabaseCleanup.execute();
