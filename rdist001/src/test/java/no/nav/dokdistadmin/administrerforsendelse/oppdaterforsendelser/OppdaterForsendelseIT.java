@@ -337,7 +337,7 @@ public class OppdaterForsendelseIT extends AbstractITest {
 		assertThat(uoppdatertDistribusjonInfo.getChangeStamp())
 				.satisfies(changeStamp -> {
 					assertThat(changeStamp.getEndretDato()).isCloseTo(LocalDateTime.now(), within(10, SECONDS));
-					assertThat(changeStamp.getEndretAv()).isEqualTo("ITest");
+					assertThat(changeStamp.getEndretAv()).isEqualTo(USER_ID_VERDI);
 				});
 	}
 

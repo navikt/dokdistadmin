@@ -33,6 +33,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles({"itest"})
 public abstract class AbstractITest extends AbstractOauth2Test {
 
+	public static final String USER_ID_VERDI = "itest_bruker";
 	@Autowired
 	public WebTestClient webTestClient;
 
@@ -60,7 +61,7 @@ public abstract class AbstractITest extends AbstractOauth2Test {
 	@BeforeEach
 	public void setUp() {
 		if (MDC.get(USER_ID) == null) {
-			MDC.put(USER_ID, "ITest");
+			MDC.put(USER_ID, USER_ID_VERDI);
 		}
 		emptyDatabases();
 	}
